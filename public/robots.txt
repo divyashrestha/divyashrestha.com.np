@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+Sitemap: https://divyashrestha.com.np/sitemap.xml
