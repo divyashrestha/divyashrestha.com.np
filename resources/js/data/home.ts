@@ -27,7 +27,6 @@ export const CANDIDATE_INFO = {
     linkedinUrl: 'https://linkedin.com/in/divyashrestha47',
 };
 
-
 export const METRICS: MetricItem[] = [
     { value: '7+ yrs', label: 'Commercial full-stack web experience' },
     { value: '10+', label: 'Full-stack production apps built & maintained' },
@@ -111,7 +110,13 @@ export const EDUCATION: EducationItem[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
     {
         title: 'Languages & Frameworks',
-        items: ['PHP (OOP)', 'Laravel', 'React.js', 'Ruby on Rails', 'JavaScript'],
+        items: [
+            'PHP (OOP)',
+            'Laravel',
+            'React.js',
+            'Ruby on Rails',
+            'JavaScript',
+        ],
     },
     {
         title: 'Databases',

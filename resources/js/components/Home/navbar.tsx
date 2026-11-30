@@ -17,18 +17,21 @@ export default function Navbar() {
             <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6 lg:px-8">
                 <a
                     href="#top"
-                    className="rounded-md font-display text-[22px] font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    className="rounded-md font-display text-[22px] font-bold focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                 >
                     {CANDIDATE_INFO.initials}
                     <span className="text-brand">.</span>
                 </a>
 
-                <nav aria-label="Primary navigation" className="hidden gap-8 text-[15px] font-medium md:flex">
+                <nav
+                    aria-label="Primary navigation"
+                    className="hidden gap-8 text-[15px] font-medium md:flex"
+                >
                     {NAV_LINKS.map((link) => (
                         <a
                             key={link.href}
                             href={link.href}
-                            className="rounded hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                            className="rounded hover:text-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none"
                         >
                             {link.label}
                         </a>
@@ -38,7 +41,7 @@ export default function Navbar() {
                 <div className="flex items-center gap-3">
                     <a
                         href="#contact"
-                        className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+                        className="inline-flex min-h-11 items-center rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition hover:bg-brand focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                         Hire me
                     </a>
@@ -48,7 +51,7 @@ export default function Navbar() {
                         aria-controls="mobileNav"
                         aria-label="Toggle menu"
                         onClick={() => setMenuOpen((prev) => !prev)}
-                        className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                        className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none md:hidden"
                     >
                         <svg
                             width="20"
