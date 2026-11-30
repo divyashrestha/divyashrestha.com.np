@@ -1,5 +1,6 @@
 import { useForm } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
+import { store as contactStore } from '@/actions/App/Http/Controllers/ContactController';
 import { CANDIDATE_INFO } from '@/data/home';
 
 export default function ContactSection() {
@@ -15,15 +16,23 @@ export default function ContactSection() {
         e.preventDefault();
         setSubmittedNotice(null);
 
-        post('/contact', {
+        post(contactStore.url(), {
             preserveScroll: true,
             onSuccess: () => {
                 reset();
                 setSubmittedNotice('Thanks for reaching out — your message has been sent.');
             },
             onError: () => {
+                setSubmittedNotice('Please check the highlighted fields and try again.');
+            },
+            onHttpException: () => {
                 setSubmittedNotice(
-                    `Form route not wired yet — please email ${CANDIDATE_INFO.email} directly or add the POST /contact route.`
+                    `Something went wrong — please email ${CANDIDATE_INFO.email} directly.`
+                );
+            },
+            onNetworkError: () => {
+                setSubmittedNotice(
+                    `Network error — please check your connection or email ${CANDIDATE_INFO.email} directly.`
                 );
             },
         });
