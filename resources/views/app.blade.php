@@ -35,6 +35,8 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         @fonts
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
@@ -42,7 +44,7 @@
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
     </head>
-    <body class="font-sans antialiased">
+    <body class="bg-paper font-sans text-ink leading-relaxed antialiased">
         <x-inertia::app />
     </body>
 </html>
