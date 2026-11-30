@@ -1,4 +1,4 @@
-// resources/js/types/portfolio.ts
+// resources/js/types/home.ts
 export type ProjectFilterKey = 'all' | 'full-stack' | 'modernisation' | 'apis-cloud';
 
 export type MetricItem ={
