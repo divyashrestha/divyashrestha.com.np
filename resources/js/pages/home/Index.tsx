@@ -9,11 +9,32 @@ import HeroSection from "@/components/Home/hero-section";
 import ExperienceSection from "@/components/Home/experience-section";
 import SkillsSection from "@/components/Home/skills-section";
 
+const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: CANDIDATE_INFO.name,
+    jobTitle: 'Full-Stack Web Developer',
+    url: 'https://divyashrestha.com.np',
+    email: `mailto:${CANDIDATE_INFO.email}`,
+    telephone: CANDIDATE_INFO.phoneHref.replace('tel:', ''),
+    address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'London',
+        addressCountry: 'GB',
+    },
+    knowsLanguage: ['English', 'Nepali', 'Hindi'],
+    sameAs: [CANDIDATE_INFO.githubUrl, CANDIDATE_INFO.linkedinUrl],
+};
+
 export default function Index() {
     return (
         <>
             <Head title={CANDIDATE_INFO.title}>
                 <meta name="description" content={CANDIDATE_INFO.description} />
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+                />
             </Head>
 
             <Navbar />
